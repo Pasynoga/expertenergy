@@ -48,6 +48,52 @@ const sectIO = new IntersectionObserver((entries) => {
 }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
 sections.forEach(s => sectIO.observe(s));
 
+// ── Contact form (Formspree AJAX) ──────────────
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  const status = document.getElementById('formStatus');
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!contactForm.checkValidity()) { contactForm.reportValidity(); return; }
+    const btn = contactForm.querySelector('.form-submit');
+    const action = contactForm.getAttribute('action') || '';
+    status.className = 'form-status';
+    status.textContent = 'Надсилаємо…';
+    btn.disabled = true;
+
+    // If Formspree not configured yet, fall back to mailto
+    if (action.includes('YOUR_FORM_ID')) {
+      const d = new FormData(contactForm);
+      const body = `Компанія: ${d.get('company')} (код ${d.get('company_code')})\nПредставник: ${d.get('representative')}\nТелефон: ${d.get('phone')}\nEmail: ${d.get('email')}\n\n${d.get('message') || ''}`;
+      window.location.href = `mailto:office@expertenergy.com.ua?subject=${encodeURIComponent('Запит з сайту — ' + d.get('company'))}&body=${encodeURIComponent(body)}`;
+      status.className = 'form-status ok';
+      status.textContent = 'Відкриваємо ваш поштовий застосунок…';
+      btn.disabled = false;
+      return;
+    }
+
+    try {
+      const res = await fetch(action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        contactForm.reset();
+        status.className = 'form-status ok';
+        status.textContent = 'Дякуємо! Ваше повідомлення надіслано.';
+      } else {
+        throw new Error('bad response');
+      }
+    } catch (err) {
+      status.className = 'form-status err';
+      status.textContent = 'Не вдалося надіслати. Напишіть на office@expertenergy.com.ua';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+
 // Reveal-on-scroll
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e, i) => {
@@ -63,8 +109,19 @@ const io = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
 
-// Show hero immediately (above-the-fold)
-document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('is-visible'));
+// Show hero immediately (above-the-fold) — main page and platform page
+document.querySelectorAll('.hero .reveal, .plat-hero .reveal').forEach(el => el.classList.add('is-visible'));
 
 // Observe the rest
 document.querySelectorAll('.reveal:not(.is-visible)').forEach(el => io.observe(el));
+
+// ── Platform: hide video placeholder once real video is ready ──
+const platVideo = document.querySelector('.plat-demo video');
+const platPlaceholder = document.getElementById('videoPlaceholder');
+if (platVideo && platPlaceholder) {
+  const hidePlaceholder = () => platPlaceholder.style.display = 'none';
+  platVideo.addEventListener('loadeddata', hidePlaceholder);
+  platVideo.addEventListener('play', hidePlaceholder);
+  // If source fails to load, keep placeholder visible
+  platVideo.addEventListener('error', () => { platPlaceholder.style.display = 'flex'; });
+}

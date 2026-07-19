@@ -29,6 +29,7 @@
     <a href="#expertise">Експертиза</a>
     <a href="#details">Детально</a>
     <a href="#software">ПЗ</a>
+    <a href="platform.html" class="nav-cta">Платформа</a>
     <a href="#contact">Контакти</a>
   </nav>
 
@@ -46,6 +47,7 @@
     <a href="#expertise">Експертиза</a>
     <a href="#details">Детально</a>
     <a href="#software">ПЗ</a>
+    <a href="platform.html">Платформа</a>
     <a href="#contact">Контакти</a>
   </nav>
 </div>
@@ -239,7 +241,7 @@
         <p class="sw-card-lead">Перевірені в&nbsp;роботі модулі, які впроваджуються швидко і&nbsp;покривають типові задачі учасників ринку.</p>
         <ul class="sw-list">
           <li>Офлайн-програма для генерації номінацій у&nbsp;форматі&nbsp;XML</li>
-          <li>Програми для отримання даних через&nbsp;API JAO, OKTE, HUPX, OREE</li>
+          <li>Програми для отримання даних з&nbsp;платформ JAO, OKTE, HUPX, OREE</li>
           <li>Програми для формування файлів звітності&nbsp;REMIT</li>
           <li>Автоматичне складання актів приймання-передачі електроенергії на&nbsp;кордоні</li>
           <li>Розрахунки для митниці за&nbsp;експортно-імпортними операціями</li>
@@ -254,7 +256,7 @@
         <p class="sw-card-lead">Проектуємо й&nbsp;будуємо систему під ваші бізнес-процеси&nbsp;— від&nbsp;технічного завдання до&nbsp;запуску та&nbsp;супроводу.</p>
         <ul class="sw-list">
           <li><strong>CRM-системи для управління транскордонною торгівлею електроенергією</strong>&nbsp;— обробка цін, результатів аукціонів та&nbsp;підготовка детальної звітності за&nbsp;операціями</li>
-          <li>Інтеграції з&nbsp;обліковими системами, біржовими платформами та&nbsp;API регулятора</li>
+          <li>Інтеграції з&nbsp;обліковими системами, біржовими платформами та&nbsp;системами регулятора</li>
           <li>Дашборди й&nbsp;автоматизовані звіти під ваші KPI та&nbsp;управлінські рішення</li>
           <li>Технічна підтримка, регулярні оновлення та&nbsp;масштабування&nbsp;рішення</li>
         </ul>
@@ -294,6 +296,40 @@
           <h4>Email</h4>
           <p><a href="mailto:office@expertenergy.com.ua">office@expertenergy.com.ua</a></p>
         </div>
+
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+          <h4 class="form-title">Надіслати повідомлення</h4>
+          <div class="field">
+            <label for="cf-email">Електронна адреса</label>
+            <input type="email" id="cf-email" name="email" required autocomplete="email" placeholder="you@company.com">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cf-company">Назва компанії</label>
+              <input type="text" id="cf-company" name="company" required autocomplete="organization" placeholder="ТОВ «Компанія»">
+            </div>
+            <div class="field">
+              <label for="cf-code">Код компанії (ЄДРПОУ)</label>
+              <input type="text" id="cf-code" name="company_code" required inputmode="numeric" placeholder="12345678">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="cf-name">Ім'я представника</label>
+              <input type="text" id="cf-name" name="representative" required autocomplete="name" placeholder="Ім'я та прізвище">
+            </div>
+            <div class="field">
+              <label for="cf-phone">Телефон</label>
+              <input type="tel" id="cf-phone" name="phone" required autocomplete="tel" placeholder="+38 0__ ___ __ __">
+            </div>
+          </div>
+          <div class="field">
+            <label for="cf-message">Повідомлення</label>
+            <textarea id="cf-message" name="message" rows="3" placeholder="Ваш запит (необов'язково)"></textarea>
+          </div>
+          <button type="submit" class="btn form-submit">Надіслати&nbsp;<span aria-hidden="true">&rsaquo;</span></button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </div>
